@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tako — Fiche de cours, maquette</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Maquette autonome de la fiche de cours Takō.">
+<link rel="stylesheet" href="maquette.css">
+<link rel="stylesheet" href="fiche.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<div class="stage">
+  <div class="demo" aria-label="Réglages de la maquette">
+    <div class="demo-brand"><b>TAKO</b><span>Maquette · Fiche de cours</span></div>
+    <div class="demo-theme" role="group" aria-label="Thème">
+      <button type="button" data-theme-set="light">Clair</button>
+      <button type="button" data-theme-set="dark">Sombre</button>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="mini" id="mini">
+      <button class="mini-back" type="button" data-act="back" aria-label="Retour au cours">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <img class="mini-thumb" src="assets/poster.jpg" alt="">
+      <button class="mini-text" type="button" data-scroll="top">
+        <b>Passage extérieur</b>
+        <small><span id="miniClock">12:47</span> / <span id="miniEnd">13:18</span> · <span id="miniMode">Boucle</span></small>
+      </button>
+      <button class="mini-fav" type="button" data-act="fav" aria-pressed="true" aria-label="Retirer des favoris">
+        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
+      </button>
+      <button class="mini-play" type="button" data-act="play" aria-label="Lecture">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+      <div class="mini-progress"><i id="miniFill"></i></div>
+    </div>
+
+    <main id="main">
+      <header class="hero" id="hero">
+        <div class="hero-media">
+          <img class="hero-poster" src="assets/poster.jpg" alt="Deux pratiquants sur le tatami pendant la démonstration.">
+          <div class="hero-vignette" aria-hidden="true"></div>
+
+          <div class="hero-top">
+            <button class="round glass" type="button" data-act="back" aria-label="Retour à la liste des fiches">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <span class="hero-course"><i></i>Passing · Dorian</span>
+            <button class="round glass fav" type="button" data-act="fav" aria-pressed="true" aria-label="Retirer des favoris">
+              <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
+            </button>
+          </div>
+
+          <div class="hero-transport">
+            <button class="skip" type="button" data-act="seek" data-d="-5" aria-label="Reculer de 5 secondes">
+              <svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4.2h4.2"/></svg><span>5</span>
+            </button>
+            <button class="play" type="button" data-act="play" aria-label="Lecture">
+              <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+            </button>
+            <button class="skip" type="button" data-act="seek" data-d="5" aria-label="Avancer de 5 secondes">
+              <svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></svg><span>5</span>
+            </button>
+          </div>
+
+          <div class="hero-foot">
+            <span class="hero-time"><b id="heroClock">12:47</b><i>/ 13:18</i></span>
+            <span class="hero-plan">PLAN 03 / 12</span>
+            <button class="round ghost full" type="button" data-act="full" aria-label="Plein écran">
+              <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </button>
+          </div>
+
+          <div class="scrub" aria-hidden="true">
+            <span class="scrub-track"></span>
+            <span class="scrub-fill" id="scrubFill"></span>
+            <span class="scrub-knob" id="scrubKnob"></span>
+          </div>
+        </div>
+
+        <div class="deck">
+          <div class="deck-head">
+            <span class="micro gold">Extrait</span>
+            <span class="deck-range">12:40 <i>→</i> 13:18</span>
+            <span class="deck-dur">38 s</span>
+          </div>
+          <div class="deck-tools" role="group" aria-label="Réglages du lecteur">
+            <button class="tool is-on" type="button" data-toggle="loop" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>Boucle
+            </button>
+            <button class="tool" type="button" data-speed>1×</button>
+            <button class="tool" type="button" data-toggle="mirror" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M9 7 4 17h5zM15 7l5 10h-5z"/></svg>Miroir
+            </button>
+            <button class="tool" type="button" data-toggle="entire" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 14h18"/></svg>Entière
+            </button>
+            <button class="tool" type="button" data-toggle="pip" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></svg>Fenêtre
+            </button>
+            <button class="tool" type="button" data-sheet="adjust">
+              <svg viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="10" cy="16" r="2"/></svg>Ajuster
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="paper">
+        <section class="masthead">
+          <div class="masthead-top">
+            <span class="seal" aria-hidden="true">03</span>
+            <div class="masthead-kicker">
+              <span class="eyebrow">Passage de la garde</span>
+              <span class="micro">Fiche 3 sur 12 · École</span>
+            </div>
+            <span class="verified"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Vérifiée</span>
+          </div>
+          <h1>Passage <em>extérieur</em></h1>
+          <p class="lead">Contourner la garde par l’extérieur, verrouiller la hanche et passer sans jamais revenir au centre.</p>
+          <div class="masthead-meta">
+            <span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>12:40–13:18</span>
+            <span><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>3 gestes</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>5 clés</span>
+          </div>
+        </section>
+
+        <nav class="chapters" id="chapters" aria-label="Sommaire de la fiche">
+          <a href="#essentiel" aria-current="true"><span>01</span>Essentiel</a>
+          <a href="#sequence"><span>02</span>Séquence</a>
+          <a href="#pieges"><span>03</span>Pièges</a>
+          <a href="#sparring"><span>04</span>Sparring</a>
+          <a href="#pratique"><span>05</span>Pratique</a>
+        </nav>
+
+        <div class="content">
+          <section class="sec" id="essentiel">
+            <header class="sec-head">
+              <span class="sec-num">01</span>
+              <h2>L’essentiel</h2>
+              <span class="sec-tail">Briefing</span>
+            </header>
+
+            <div class="position-card reveal">
+              <span class="position-ic" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><circle cx="17" cy="13" r="5"/><path d="M17 18v13M17 31l-7 10M17 31l7 10"/><circle cx="33" cy="31" r="5"/><path d="M30 26c-5-2-8 0-10 4M36 36c3 2 5 4 6 6"/></svg>
+              </span>
+              <div>
+                <p class="micro">Position de départ</p>
+                <p>Debout, face à un adversaire assis. Tes mains contrôlent ses genoux, ton pied avant est engagé entre ses jambes.</p>
+              </div>
+            </div>
+
+            <blockquote class="why reveal">
+              <span class="why-mark" aria-hidden="true">“</span>
+              <p>En passant par l’extérieur, tu supprimes l’angle de sa garde. Son hip escape n’a plus de point d’appui, et tu verrouilles sa hanche avant qu’il ne se réinstalle.</p>
+              <footer><span class="rule"></span>Pourquoi ça marche</footer>
+            </blockquote>
+
+            <div class="checklist reveal">
+              <div class="checklist-head">
+                <p class="micro">Points de contrôle</p>
+                <span class="count">3</span>
+              </div>
+              <ul>
+                <li><span class="check-ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Hanches basses, dos droit, tête au-dessus de la ligne des hanches.</li>
+                <li><span class="check-ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Le coude reste collé à la hanche : c’est lui qui ferme l’angle.</li>
+                <li><span class="check-ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Regarde l’épaule, pas les jambes. Le regard guide le poids.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="sec sec-film" id="sequence">
+            <header class="sec-head">
+              <span class="sec-num">02</span>
+              <h2>La séquence</h2>
+              <span class="sec-tail">3 gestes</span>
+            </header>
+
+            <div class="film reveal">
+              <span class="film-kanji" aria-hidden="true">技</span>
+              <div class="film-head">
+                <span class="film-kicker">Le geste, en trois temps</span>
+                <span class="film-count">38 s</span>
+              </div>
+
+              <ol class="steps" id="steps">
+                <li class="step is-active">
+                  <span class="step-num">1</span>
+                  <div class="step-copy"><p>Contrôle des deux genoux</p><span class="src">vu à l’image</span></div>
+                  <button class="step-play" type="button" data-step="12:40" aria-label="Revoir le geste à 12:40">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>12:40</span>
+                  </button>
+                </li>
+                <li class="step">
+                  <span class="step-num">2</span>
+                  <div class="step-copy"><p>Coup d’angle et bascule des hanches</p><span class="src">vu à l’image</span></div>
+                  <button class="step-play" type="button" data-step="12:47" aria-label="Revoir le geste à 12:47">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>12:47</span>
+                  </button>
+                </li>
+                <li class="step">
+                  <span class="step-num">3</span>
+                  <div class="step-copy"><p>Verrouille la hanche et passe côté faible</p><span class="src src-deduit">déduit, pas dit</span></div>
+                  <button class="step-play" type="button" data-step="12:56" aria-label="Revoir le geste à 12:56">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>12:56</span>
+                  </button>
+                </li>
+              </ol>
+              <p class="film-hint">Touche un geste pour le revoir dans l’extrait.</p>
+
+              <div class="film-duo">
+                <div>
+                  <p class="micro gold">Prises</p>
+                  <p>Main droite au genou gauche, main gauche au col. Le coude droit ferme la hanche.</p>
+                </div>
+                <div>
+                  <p class="micro gold">Appuis</p>
+                  <p>Pied avant entre ses jambes, pied arrière large. Le poids reste devant.</p>
+                </div>
+              </div>
+
+              <figure class="instr">
+                <blockquote>« Turn the corner avant de mettre ton poids. »</blockquote>
+                <figcaption>Dorian · instructeur</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="sec" id="pieges">
+            <header class="sec-head">
+              <span class="sec-num">03</span>
+              <h2>Les pièges</h2>
+              <span class="sec-tail">2 erreurs</span>
+            </header>
+            <div class="warning reveal">
+              <div class="warning-head">
+                <span class="warn-ic" aria-hidden="true">!</span>
+                <span class="micro">À éviter</span>
+              </div>
+              <ul>
+                <li><span aria-hidden="true">×</span>Ne plonge pas la tête en premier : tu offres la guillotine.</li>
+                <li><span aria-hidden="true">×</span>Ne laisse pas ton coude s’ouvrir : il récupère sa garde.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="sec" id="sparring">
+            <header class="sec-head">
+              <span class="sec-num">04</span>
+              <h2>Le sparring</h2>
+              <span class="sec-tail">Mission</span>
+            </header>
+            <div class="mission reveal">
+              <div class="mission-top">
+                <span class="mission-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                </span>
+                <span class="micro gold">Mission · sparring</span>
+              </div>
+              <p>Tente le passage extérieur uniquement quand ses deux genoux sont contrôlés. Compte tes réussites sur 5 essais.</p>
+              <span class="mission-note">Une intention à la fois.</span>
+            </div>
+
+            <div class="branches reveal">
+              <p class="micro">Réactions &amp; enchaînements</p>
+              <div class="branch"><span>S’il ferme la garde</span><i aria-hidden="true">→</i><b>Recule et casse les genoux.</b></div>
+              <div class="branch"><span>S’il se retourne</span><i aria-hidden="true">→</i><b>Prends le dos.</b></div>
+              <div class="next-row">
+                <span class="micro">Ensuite</span>
+                <button type="button" data-toast="Enchaînement : contrôle nord-sud">Nord-sud</button>
+                <button type="button" data-toast="Enchaînement : prendre le dos">Dos</button>
+              </div>
+            </div>
+
+            <button class="in-game reveal" type="button" data-toast="Dans ton jeu — fonction existante">
+              <span class="ig-dot" aria-hidden="true"></span>
+              <span><b>Dans ton jeu</b><small>Depuis « garde assise »</small></span>
+              <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </section>
+
+          <section class="sec" id="pratique">
+            <header class="sec-head">
+              <span class="sec-num">05</span>
+              <h2>Ta pratique</h2>
+              <span class="status-pill" id="sectionStatus"><i></i>En cours</span>
+            </header>
+
+            <div class="status-grid" role="group" aria-label="Statut de la fiche">
+              <button class="status-tile" type="button" data-status="apprendre" aria-pressed="false">
+                <span class="st-ic"><svg viewBox="0 0 24 24"><path d="M12 21V9M12 9c0-3-2-5-5-5 0 3 2 5 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M5 21h14"/></svg></span>
+                <b>À apprendre</b><small>Jamais travaillée</small>
+              </button>
+              <button class="status-tile is-on" type="button" data-status="cours" aria-pressed="true">
+                <span class="st-ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                <b>En cours</b><small>Tu la construis</small>
+              </button>
+              <button class="status-tile" type="button" data-status="retravailler" aria-pressed="false">
+                <span class="st-ic"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></span>
+                <b>À retravailler</b><small>Un point coince</small>
+              </button>
+              <button class="status-tile" type="button" data-status="maitrise" aria-pressed="false">
+                <span class="st-ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+                <b>Maîtrisé</b><small>En sparring</small>
+              </button>
+            </div>
+
+            <div class="practice-card reveal">
+              <div class="dim" data-dim="know">
+                <div class="dim-head">
+                  <span><b>Connaissance</b><small>Tu sais l’expliquer · Quiz 4/5</small></span>
+                  <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+                </div>
+                <div class="seg" role="group" aria-label="Connaissance">
+                  <button type="button" aria-pressed="false">Non</button>
+                  <button type="button" aria-pressed="true">À peu près</button>
+                  <button type="button" aria-pressed="false">Oui</button>
+                </div>
+              </div>
+
+              <div class="dim" data-dim="mem">
+                <div class="dim-head">
+                  <span><b>Mémorisation</b><small>Revue hier · fragile</small></span>
+                  <button class="linkbtn" type="button" data-sheet="revision">Réviser</button>
+                </div>
+                <p class="dim-note">Elle revient demain dans la révision du jour.</p>
+              </div>
+
+              <div class="dim" data-dim="prac">
+                <div class="dim-head">
+                  <span><b>Pratique</b><small>Tu la places en sparring · réussi 2 fois sur 4</small></span>
+                  <span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+                </div>
+                <div class="seg" role="group" aria-label="Pratique">
+                  <button type="button" aria-pressed="false">Pas encore</button>
+                  <button type="button" aria-pressed="true">Parfois</button>
+                  <button type="button" aria-pressed="false">Souvent</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-card reveal">
+              <div class="note-head">
+                <span class="micro">Ma note</span>
+                <span class="saved" id="saved"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Enregistré</span>
+              </div>
+              <textarea id="note" rows="4" aria-label="Ma note sur la fiche" placeholder="Ce que tu as compris, ce qui coince, ce que ton coach a dit.">Le déclencheur, c’est le coup d’angle. Si je reste face à lui, il récupère sa garde.
+Coach : « ton coude doit rester dans la poche ».</textarea>
+            </div>
+
+            <details class="disc">
+              <summary>Historique <span class="disc-count">3</span></summary>
+              <ul class="hist">
+                <li><span>12 déc.</span>Statut : en cours</li>
+                <li><span>10 déc.</span>Révision : difficile</li>
+                <li><span>8 déc.</span>Statut : à apprendre</li>
+              </ul>
+            </details>
+
+            <details class="disc">
+              <summary>Retiré par la vérification <span class="disc-count">1</span></summary>
+              <ul class="removed">
+                <li><s>« Garde les deux mains au sol. »</s><small>Contredit par l’image : la main gauche reste au col.</small><button type="button" data-step="12:44">12:44</button></li>
+              </ul>
+            </details>
+          </section>
+
+          <footer class="foot">
+            <div class="tools">
+              <button type="button" data-toast="Corriger la fiche — fonction existante">
+                <svg viewBox="0 0 24 24"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M13.5 7.5l3 3"/></svg>Corriger
+              </button>
+              <button type="button" data-sheet="source">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Source
+              </button>
+              <button type="button" data-toast="Ajouter une fiche après — fonction existante">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Fiche après
+              </button>
+            </div>
+            <button class="delete" type="button" data-toast="Supprimer cette fiche — fonction existante">Supprimer cette fiche</button>
+            <p class="credit"><span class="credit-seal">TAKO</span>Fiche écrite par Claude à partir de l’écoute Whisper, corrigée à la main.</p>
+            <p class="folio">03 / 12 · PASSING</p>
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <div class="dock" id="dock">
+      <button class="dock-nav" type="button" data-toast="Fiche précédente : contrôle des chevilles" aria-label="Fiche précédente">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="dock-state" type="button" data-scroll="pratique" aria-label="Aller à ta pratique">
+        <span class="dot" id="dockDot"></span>
+        <span><b id="dockStatus">En cours</b><small>Ta pratique · 3 / 12</small></span>
+      </button>
+      <button class="dock-nav" type="button" data-toast="Fiche suivante : passage nord-sud" aria-label="Fiche suivante">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="scrim" id="scrim" hidden></div>
+    <section class="bottomsheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+      <div class="grabber" aria-hidden="true"></div>
+      <div id="sheetBody"></div>
+    </section>
+  </div>
+</div>
+<script src="maquette.js"></script>
+</body>
+</html>
